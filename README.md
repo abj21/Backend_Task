@@ -1,32 +1,82 @@
 # Spring Boot Employee Management System
 
 **Developed by:** Abhinav Jassi  
-**Roll Number:** 24100110002
+**Roll No.:** 24100110002
 
-A single practice project combining Spring Boot, Spring Data JPA, JPQL, JdbcTemplate and CRUD operations. This repository is an academic learning project that demonstrates concepts practised in class along with additional integration into one application.
+A learning project demonstrating REST API development with Spring Boot, Spring Data JPA, custom JPQL queries, JdbcTemplate, and H2 database.
 
-## Author
-- **Name:** Abhinav Jassi
-- **Roll Number:** 24100110002
+## Tech stack
+- Java 21
+- Spring Boot 3.5.6
+- Spring Web
+- Spring Data JPA / Hibernate
+- Spring JDBC (JdbcTemplate)
+- H2 in-memory database
+- Maven
 
-## Requirements
-- JDK 21
-- Maven 3.9+
+## Project structure
+```text
+Backend_Task/
+├── src/main/java/com/example/ems/
+│   ├── EmployeeManagementApplication.java
+│   ├── controller/EmployeeController.java
+│   ├── entity/Employee.java
+│   ├── jdbc/EmployeeJdbcDao.java
+│   ├── repository/EmployeeRepository.java
+│   └── service/EmployeeService.java
+├── src/main/resources/application.properties
+├── Screenshots/
+├── .gitignore
+├── pom.xml
+└── README.md
+```
 
 ## Run
-From this folder:
+Requirements: JDK 21 and Maven 3.9+.
 
+Run from the repository root:
 ```bash
 mvn spring-boot:run
 ```
-
 The application runs at `http://localhost:8080`.
+
 H2 console: `http://localhost:8080/h2-console`  
 JDBC URL: `jdbc:h2:mem:employeedb`  
 Username: `sa`  
 Password: leave blank.
 
-## Sample employee JSON
+## API endpoints
+
+### JPA CRUD
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/employees` | Add employee |
+| GET | `/api/employees` | Get all employees |
+| GET | `/api/employees/{id}` | Get employee by ID |
+| PUT | `/api/employees/{id}` | Update employee |
+| DELETE | `/api/employees/{id}` | Delete employee |
+
+### Custom JPA queries
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/employees/department/{dept}` | Employees by department |
+| GET | `/api/employees/above-salary/{amount}` | Employees earning at least the amount |
+| GET | `/api/employees/search?name=Abhinav` | Search employees by name |
+| GET | `/api/employees/salary-between?min=30000&max=70000` | Employees within salary range |
+| GET | `/api/employees/highest-salary` | Highest salary |
+| GET | `/api/employees/lowest-salary` | Lowest salary |
+| GET | `/api/employees/total-salary` | Total salary |
+
+### JdbcTemplate CRUD
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/employees/jdbc` | Add employee using JDBC |
+| GET | `/api/employees/jdbc` | Get all employees using JDBC |
+| GET | `/api/employees/jdbc/{id}` | Get employee by ID using JDBC |
+| PUT | `/api/employees/jdbc/{id}` | Update employee using JDBC |
+| DELETE | `/api/employees/jdbc/{id}` | Delete employee using JDBC |
+
+## Sample request body
 ```json
 {
   "name": "Aman Sharma",
@@ -36,29 +86,10 @@ Password: leave blank.
 }
 ```
 
-## Main API endpoints
-| Method | URL | Purpose |
-|---|---|---|
-| POST | `/api/employees` | Add employee using JPA |
-| GET | `/api/employees` | Get all employees using JPA |
-| GET | `/api/employees/1` | Get employee by ID |
-| PUT | `/api/employees/1` | Update employee |
-| DELETE | `/api/employees/1` | Delete employee |
-| GET | `/api/employees/department/IT` | Search by department |
-| GET | `/api/employees/above-salary/30000` | Salary greater than or equal to amount |
-| GET | `/api/employees/search?name=aman` | Search name using LIKE |
-| GET | `/api/employees/salary-between?min=20000&max=60000` | Salary range |
-| GET | `/api/employees/highest-salary` | Maximum salary |
-| GET | `/api/employees/lowest-salary` | Minimum salary |
-| GET | `/api/employees/total-salary` | Sum of salaries |
-| POST | `/api/employees/jdbc` | Insert using JdbcTemplate |
-| GET | `/api/employees/jdbc` | List using JdbcTemplate |
-| GET | `/api/employees/jdbc/1` | Find by ID using JdbcTemplate |
-| PUT | `/api/employees/jdbc/1` | Update using JdbcTemplate |
-| DELETE | `/api/employees/jdbc/1` | Delete using JdbcTemplate |
+## Screenshots
+API request and response screenshots are available in the [Screenshots](Screenshots/) folder.
 
 ## Notes
-- JPA and JdbcTemplate both use the same `employees` table.
-- Use either the JPA routes or the `/jdbc` routes to practise the two approaches.
-- The database is in-memory; data resets when the application stops.
-- This is a learning/demo project, not production-ready validation or error handling.
+- JPA and JdbcTemplate use the same `employees` table.
+- H2 is an in-memory database, so data resets when the application restarts.
+- This is an academic practice project and does not include production-grade validation or exception handling.
