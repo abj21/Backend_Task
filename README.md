@@ -3,51 +3,66 @@
 **Developed by:** Abhinav Jassi  
 **Roll No.:** 24100110002
 
-A learning project demonstrating REST API development with Spring Boot, Spring Data JPA, custom JPQL queries, JdbcTemplate, and H2 database.
+A learning project demonstrating REST API development using Spring Boot, Spring Data JPA, custom JPQL queries and H2 Database.
 
-## Tech stack
+## Tech Stack
 - Java 21
 - Spring Boot 3.5.6
 - Spring Web
-- Spring Data JPA / Hibernate
-- Spring JDBC (JdbcTemplate)
-- H2 in-memory database
+- Spring Data JPA
+- Hibernate
+- H2 Database
 - Maven
 
-## Project structure
+## Project Structure
+
 ```text
 Backend_Task/
-├── src/main/java/com/example/ems/
-│   ├── EmployeeManagementApplication.java
-│   ├── controller/EmployeeController.java
-│   ├── entity/Employee.java
-│   ├── jdbc/EmployeeJdbcDao.java
-│   ├── repository/EmployeeRepository.java
-│   └── service/EmployeeService.java
-├── src/main/resources/application.properties
+├── src/
+│   └── main/
+│       ├── java/com/example/ems/
+│       │   ├── EmployeeManagementApplication.java
+│       │   ├── controller/
+│       │   │   └── EmployeeController.java
+│       │   ├── entity/
+│       │   │   └── Employee.java
+│       │   ├── repository/
+│       │   │   └── EmployeeRepository.java
+│       │   └── service/
+│       │       └── EmployeeService.java
+│       └── resources/
+│           └── application.properties
 ├── Screenshots/
 ├── .gitignore
 ├── pom.xml
 └── README.md
 ```
 
-## Run
-Requirements: JDK 21 and Maven 3.9+.
+## How to Run
 
-Run from the repository root:
+**Requirements:**
+- JDK 21
+- Maven 3.9+
+
+Run the application:
+
 ```bash
 mvn spring-boot:run
 ```
-The application runs at `http://localhost:8080`.
 
-H2 console: `http://localhost:8080/h2-console`  
-JDBC URL: `jdbc:h2:mem:employeedb`  
+Application URL: `http://localhost:8080`
+
+H2 Console: `http://localhost:8080/h2-console`
+
+Database URL: `jdbc:h2:mem:employeedb`
+
 Username: `sa`  
-Password: leave blank.
+Password: Leave blank.
 
-## API endpoints
+## API Endpoints
 
-### JPA CRUD
+### JPA CRUD Operations
+
 | Method | Endpoint | Description |
 |---|---|---|
 | POST | `/api/employees` | Add employee |
@@ -56,40 +71,38 @@ Password: leave blank.
 | PUT | `/api/employees/{id}` | Update employee |
 | DELETE | `/api/employees/{id}` | Delete employee |
 
-### Custom JPA queries
+### Custom JPA Queries
+
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/api/employees/department/{dept}` | Employees by department |
-| GET | `/api/employees/above-salary/{amount}` | Employees earning at least the amount |
+| GET | `/api/employees/department/{dept}` | Get employees by department |
+| GET | `/api/employees/above-salary/{amount}` | Get employees above salary |
 | GET | `/api/employees/search?name=Abhinav` | Search employees by name |
-| GET | `/api/employees/salary-between?min=30000&max=70000` | Employees within salary range |
-| GET | `/api/employees/highest-salary` | Highest salary |
-| GET | `/api/employees/lowest-salary` | Lowest salary |
-| GET | `/api/employees/total-salary` | Total salary |
+| GET | `/api/employees/salary-between?min=30000&max=70000` | Search employees within salary range |
+| GET | `/api/employees/highest-salary` | Get highest salary |
+| GET | `/api/employees/lowest-salary` | Get lowest salary |
+| GET | `/api/employees/total-salary` | Calculate total salary |
 
-### JdbcTemplate CRUD
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/api/employees/jdbc` | Add employee using JDBC |
-| GET | `/api/employees/jdbc` | Get all employees using JDBC |
-| GET | `/api/employees/jdbc/{id}` | Get employee by ID using JDBC |
-| PUT | `/api/employees/jdbc/{id}` | Update employee using JDBC |
-| DELETE | `/api/employees/jdbc/{id}` | Delete employee using JDBC |
+## Sample JSON Request
 
-## Sample request body
 ```json
 {
-  "name": "Aman Sharma",
-  "email": "aman@example.com",
+  "name": "Abhinav Jassi",
+  "email": "abhinav@example.com",
   "dept": "IT",
-  "salary": 45000
+  "salary": 50000
 }
 ```
 
 ## Screenshots
-API request and response screenshots are available in the [Screenshots](Screenshots/) folder.
 
-## Notes
-- JPA and JdbcTemplate use the same `employees` table.
-- H2 is an in-memory database, so data resets when the application restarts.
-- This is an academic practice project and does not include production-grade validation or exception handling.
+API request and response screenshots are available in the `Screenshots` folder.
+
+## Author
+
+**Abhinav Jassi**  
+**Roll Number:** 24100110002
+
+## Note
+
+This project is developed for academic learning and practical implementation of Spring Boot, Spring Data JPA, REST APIs and database operations.
